@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Profile — AEROVA{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  <div class="container" style="max-width: 700px;">
+    <div class="dashboard-header reveal-up">
+      <div class="dashboard-welcome">
+        <span>Account Settings</span>
+        <h1>Your Profile</h1>
+      </div>
+      <a href="{% url 'accounts:password_change' %}" class="btn btn--outline-dark btn--sm">Change Password</a>
+    </div>
+
+    <div class="settings-form-card reveal-up">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="settings-form-grid">
+          <div class="field">
+            <label>{{ form.first_name.label }}</label>
+            {{ form.first_name }}
+          </div>
+          <div class="field">
+            <label>{{ form.last_name.label }}</label>
+            {{ form.last_name }}
+          </div>
+          <div class="field">
+            <label>{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}<div class="field-error">{{ form.email.errors|join:" " }}</div>{% endif %}
+          </div>
+          <div class="field">
+            <label>{{ form.phone.label }}</label>
+            {{ form.phone }}
+          </div>
+          <div class="field">
+            <label>{{ form.date_of_birth.label }}</label>
+            {{ form.date_of_birth }}
+          </div>
+          <div class="field">
+            <label>{{ form.nationality.label }}</label>
+            {{ form.nationality }}
+          </div>
+          <div class="field">
+            <label>{{ form.passport_number.label }}</label>
+            {{ form.passport_number }}
+          </div>
+          <div class="field">
+            <label>{{ form.avatar.label }}</label>
+            {{ form.avatar }}
+          </div>
+        </div>
+
+        <div style="margin: var(--space-lg) 0; display:flex; gap: var(--space-lg);">
+          <label style="display:flex; align-items:center; gap: var(--space-2xs); font-size: var(--fs-small);">
+            {{ form.email_notifications }} Email notifications
+          </label>
+          <label style="display:flex; align-items:center; gap: var(--space-2xs); font-size: var(--fs-small);">
+            {{ form.sms_notifications }} SMS notifications
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn--gold magnetic" data-cursor="button">Save Changes</button>
+      </form>
+    </div>
+
+    <div style="margin-top: var(--space-lg);">
+      <a href="{% url 'accounts:saved_passengers' %}" class="btn-ghost-link">Manage Saved Travelers &rarr;</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

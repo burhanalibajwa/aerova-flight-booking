@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Choose Your Seats — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/seats.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container">
+    <div class="reveal-up" style="margin-bottom: var(--space-lg);">
+      <p class="eyebrow">Step 2 of 4</p>
+      <h1>Choose Your Seats</h1>
+    </div>
+
+    <div id="seat-app">
+      <script type="application/json" id="seat-app-data"
+        data-legs='[{% for leg in legs %}{"flight_id": {{ leg.flight.id }}, "label": "{{ leg.flight.origin.code }} → {{ leg.flight.destination.code }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'
+        data-passengers='[{% for p in passengers %}{"id": {{ p.id }}, "name": "{{ p.first_name }} {{ p.last_name }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'
+        data-map-url="{% url 'bookings:seat_map_json' 0 %}"
+        data-reserve-url="{% url 'bookings:reserve_seat' %}">
+      </script>
+
+      <div class="seat-tabs">
+        {% for leg in legs %}
+        <button type="button" class="seat-leg-tab" data-flight-id="{{ leg.flight.id }}">{{ leg.flight.origin.code }} → {{ leg.flight.destination.code }}</button>
+        {% endfor %}
+      </div>
+      <div class="seat-tabs">
+        {% for p in passengers %}
+        <button type="button" class="seat-passenger-tab" data-passenger-id="{{ p.id }}">{{ p.first_name }} {{ p.last_name }}</button>
+        {% endfor %}
+      </div>
+
+      <div id="seat-error"></div>
+
+      <div class="seat-legend">
+        <span class="seat-legend-item"><span class="seat-legend-swatch available"></span> Available</span>
+        <span class="seat-legend-item"><span class="seat-legend-swatch selected"></span> Selected</span>
+        <span class="seat-legend-item"><span class="seat-legend-swatch occupied"></span> Occupied</span>
+        <span class="seat-legend-item"><span class="seat-legend-swatch premium"></span> Premium</span>
+        <span class="seat-legend-item"><span class="seat-legend-swatch exit"></span> Emergency Exit</span>
+      </div>
+
+      <div class="seat-layout">
+        <div class="seat-map-shell">
+          <div id="seat-grid"></div>
+        </div>
+
+        <div class="seat-summary-panel">
+          <h3>Your Selections</h3>
+          <div id="seat-summary-list"></div>
+          <a href="{% url 'bookings:addons' %}" class="btn btn--gold btn--block magnetic" style="margin-top: var(--space-lg);" data-cursor="button">
+            Continue to Add-Ons
+          </a>
+          <p style="font-size: var(--fs-micro); color: var(--color-silver-dim); margin-top: var(--space-sm); text-align:center;">
+            Seat selection is optional — AEROVA will assign a seat automatically if you skip this step.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

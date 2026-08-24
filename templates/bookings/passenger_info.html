@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Passenger Information — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container" style="max-width: 900px;">
+    <div class="reveal-up" style="margin-bottom: var(--space-xl);">
+      <p class="eyebrow">Step 1 of 4</p>
+      <h1>Passenger Information</h1>
+      <p style="color: var(--color-silver-dim); margin-top: var(--space-xs);">
+        {% for f in flights %}{{ f.origin.code }} → {{ f.destination.code }}{% if not forloop.last %} &middot; {% endif %}{% endfor %}
+      </p>
+    </div>
+
+    {{ saved_passengers_data|json_script:"saved-travelers-data" }}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ formset.management_form }}
+      {% if formset.non_form_errors %}
+        <div class="field-error" style="margin-bottom: var(--space-md);">{{ formset.non_form_errors|join:" " }}</div>
+      {% endif %}
+
+      {% for form in formset %}
+      <div class="passenger-card">
+        <div class="passenger-card-header">
+          <h3>Passenger {{ forloop.counter }}</h3>
+          <span>{{ form.initial.passenger_type|default:"adult" }}</span>
+        </div>
+        <div class="passenger-card-body">
+          {% if saved_passengers %}
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <label>Fill from saved traveler</label>
+            <select class="saved-traveler-select">
+              <option value="">— Select a saved traveler —</option>
+              {% for t in saved_passengers %}<option value="{{ t.id }}">{{ t.first_name }} {{ t.last_name }}</option>{% endfor %}
+            </select>
+          </div>
+          {% endif %}
+
+          {{ form.passenger_type }}
+          <div class="passenger-form-grid">
+            <div class="field">
+              <label>{{ form.first_name.label }}</label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}<div class="field-error">{{ form.first_name.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field">
+              <label>{{ form.last_name.label }}</label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}<div class="field-error">{{ form.last_name.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field">
+              <label>{{ form.date_of_birth.label }}</label>
+              {{ form.date_of_birth }}
+              {% if form.date_of_birth.errors %}<div class="field-error">{{ form.date_of_birth.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field">
+              <label>{{ form.gender.label }}</label>
+              {{ form.gender }}
+            </div>
+            <div class="field">
+              <label>{{ form.nationality.label }}</label>
+              {{ form.nationality }}
+              {% if form.nationality.errors %}<div class="field-error">{{ form.nationality.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field">
+              <label>{{ form.passport_number.label }}</label>
+              {{ form.passport_number }}
+              {% if form.passport_number.errors %}<div class="field-error">{{ form.passport_number.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field">
+              <label>{{ form.passport_expiry.label }}</label>
+              {{ form.passport_expiry }}
+              {% if form.passport_expiry.errors %}<div class="field-error">{{ form.passport_expiry.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field">
+              <label>{{ form.email.label }} (optional)</label>
+              {{ form.email }}
+            </div>
+            <div class="field">
+              <label>{{ form.phone.label }} (optional)</label>
+              {{ form.phone }}
+            </div>
+            <div class="field field--full">
+              <label>{{ form.emergency_contact_name.label }} (optional)</label>
+              {{ form.emergency_contact_name }}
+            </div>
+            <div class="field field--full">
+              <label>{{ form.emergency_contact_phone.label }} (optional)</label>
+              {{ form.emergency_contact_phone }}
+            </div>
+          </div>
+          {% if form.non_field_errors %}<div class="field-error" style="margin-top: var(--space-sm);">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="review-section reveal-up">
+        <h3>Contact Details</h3>
+        <p style="color: var(--color-silver-dim); font-size: var(--fs-small); margin-bottom: var(--space-md);">We'll send your itinerary and updates here.</p>
+        <div class="passenger-form-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="field">
+            <label>{{ contact_form.contact_email.label }}</label>
+            {{ contact_form.contact_email }}
+            {% if contact_form.contact_email.errors %}<div class="field-error">{{ contact_form.contact_email.errors|join:" " }}</div>{% endif %}
+          </div>
+          <div class="field">
+            <label>{{ contact_form.contact_phone.label }}</label>
+            {{ contact_form.contact_phone }}
+            {% if contact_form.contact_phone.errors %}<div class="field-error">{{ contact_form.contact_phone.errors|join:" " }}</div>{% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top: var(--space-lg);">
+        <button type="submit" class="btn btn--gold magnetic" data-cursor="button">Continue to Seat Selection</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact — AEROVA{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block content %}
+<section class="section" style="padding-top: calc(var(--space-3xl) + 2rem); background: var(--surface-light-alt); min-height: 90vh;">
+  <div class="container" style="max-width: 700px;">
+    <div class="reveal-up" style="margin-bottom: var(--space-xl);">
+      <p class="eyebrow">Contact</p>
+      <h1 style="font-family: var(--font-display); font-size: var(--fs-h1);">We're here to help.</h1>
+      <p style="color: var(--color-silver-dim); margin-top: var(--space-sm);">Questions about a booking, a route, or anything else — reach out and we'll respond promptly.</p>
+    </div>
+
+    <div class="settings-form-card reveal-up" style="background: var(--color-white); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-sm);">
+      <form method="post">
+        {% csrf_token %}
+        <div class="field" style="margin-bottom: var(--space-md);">
+          <label>{{ form.name.label }}</label>
+          {{ form.name }}
+          {% if form.name.errors %}<div class="field-error">{{ form.name.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field" style="margin-bottom: var(--space-md);">
+          <label>{{ form.email.label }}</label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="field-error">{{ form.email.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field" style="margin-bottom: var(--space-md);">
+          <label>{{ form.subject.label }}</label>
+          {{ form.subject }}
+          {% if form.subject.errors %}<div class="field-error">{{ form.subject.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field" style="margin-bottom: var(--space-md);">
+          <label>{{ form.message.label }}</label>
+          {{ form.message }}
+          {% if form.message.errors %}<div class="field-error">{{ form.message.errors|join:" " }}</div>{% endif %}
+        </div>
+        <button type="submit" class="btn btn--gold magnetic" data-cursor="button">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

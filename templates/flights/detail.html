@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ flight.flight_number }} — {{ flight.origin.city }} to {{ flight.destination.city }} — AEROVA{% endblock %}
+{% block body_class %}has-dark-hero{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/flights.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="flight-detail-hero">
+  <div class="container" style="padding-top: var(--space-2xl);">
+    <p class="eyebrow reveal-up">{{ flight.airline.name }} &middot; {{ flight.flight_number }}</p>
+
+    <div class="route-visual reveal-up">
+      <div class="point">
+        <div class="city">{{ flight.origin.city }}</div>
+        <div class="code">{{ flight.origin.code }}</div>
+        <div class="time">{{ flight.departure_time|date:"H:i, d M Y" }}</div>
+      </div>
+      <div class="path"><i class="fa-solid fa-plane"></i></div>
+      <div class="point">
+        <div class="city">{{ flight.destination.city }}</div>
+        <div class="code">{{ flight.destination.code }}</div>
+        <div class="time">{{ flight.arrival_time|date:"H:i, d M Y" }}</div>
+      </div>
+    </div>
+
+    <div class="detail-info-grid reveal-up">
+      <div class="detail-info-card">
+        <i class="fa-solid fa-clock"></i>
+        <h4>Duration</h4>
+        <p>{{ flight.duration_display }} &middot; {{ flight.stops_display }}</p>
+      </div>
+      <div class="detail-info-card">
+        <i class="fa-solid fa-plane-up"></i>
+        <h4>Aircraft</h4>
+        <p>{{ flight.aircraft.name }}</p>
+      </div>
+      {% if fare %}
+      <div class="detail-info-card">
+        <i class="fa-solid fa-suitcase"></i>
+        <h4>Baggage</h4>
+        <p>{{ fare.baggage_allowance_kg }}kg checked &middot; {{ fare.cabin_baggage_kg }}kg cabin</p>
+      </div>
+      <div class="detail-info-card">
+        <i class="fa-solid fa-utensils"></i>
+        <h4>Meals &amp; Wi-Fi</h4>
+        <p>{% if fare.meal_included %}Meal included{% else %}Purchasable on board{% endif %} &middot; {% if fare.wifi_available %}Wi-Fi available{% endif %}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if fare %}
+    <div class="reveal-up" style="display:flex; align-items:center; justify-content:space-between; gap: var(--space-md); flex-wrap: wrap; background: rgba(255,255,255,0.06); border-radius: var(--radius-lg); padding: var(--space-lg); margin-bottom: var(--space-xl);">
+      <div>
+        <p style="color: var(--color-silver); font-size: var(--fs-small); text-transform: uppercase; letter-spacing: 0.05em;">{{ fare.get_cabin_class_display }}</p>
+        <p class="font-display" style="font-size: var(--fs-h2); color: var(--color-gold);">{{ DEFAULT_CURRENCY }} {{ fare.price|floatformat:0 }}</p>
+      </div>
+      <a href="{% url 'bookings:select_flight' flight.id %}?cabin_class={{ cabin_class }}&trip_type=one_way&leg=outbound&adults=1&children=0&infants=0&departure_date={{ flight.departure_time|date:'Y-m-d' }}"
+         class="btn btn--gold magnetic" data-cursor="button">Select This Flight</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div><p class="eyebrow">Onboard</p><h2>Seat selection &amp; comfort</h2></div>
+    </div>
+    <div class="policy-list reveal-up">
+      <div class="policy-card">
+        <h4><i class="fa-solid fa-chair" style="color: var(--color-gold); margin-right: 6px;"></i>Seat Selection</h4>
+        <p>Choose your seat during checkout — including extra-legroom and emergency exit options for a small additional fee.</p>
+      </div>
+      <div class="policy-card">
+        <h4><i class="fa-solid fa-wifi" style="color: var(--color-gold); margin-right: 6px;"></i>Connectivity</h4>
+        <p>High-speed Wi-Fi is available throughout the cabin on this aircraft, purchasable as an add-on.</p>
+      </div>
+      <div class="policy-card">
+        <h4><i class="fa-solid fa-rotate-left" style="color: var(--color-gold); margin-right: 6px;"></i>Refund Policy</h4>
+        <p>{% if fare.is_refundable %}This fare is fully refundable up to 24 hours before departure.{% else %}This fare is non-refundable, but changes are permitted for a fee.{% endif %}</p>
+      </div>
+      <div class="policy-card">
+        <h4><i class="fa-solid fa-ban" style="color: var(--color-gold); margin-right: 6px;"></i>Cancellation Policy</h4>
+        <p>Free cancellation within 24 hours of booking. After that, standard fare rules apply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

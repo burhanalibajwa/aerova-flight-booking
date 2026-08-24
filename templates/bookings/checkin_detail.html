@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Check-in — {{ booking.pnr }} — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tickets.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container" style="max-width: 900px;">
+
+    {% with just_checked_in=booking.checked_in_at %}
+    {% for entry in eligible_legs %}
+      {% if entry.already_checked_in %}
+      <div id="checkin-success" style="margin-bottom: var(--space-2xl); text-align:center;">
+        <div class="success-check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-16"></path></svg></div>
+        <h2 class="checkin-success-heading font-display" style="margin-top: var(--space-md);">You're ready to fly.</h2>
+        <p style="color: var(--color-silver-dim); margin-top: var(--space-xs);">{{ entry.leg.flight.origin.code }} → {{ entry.leg.flight.destination.code }} &middot; {{ entry.leg.flight.departure_time|date:"d M Y, H:i" }}</p>
+
+        {% for bp in entry.leg.boarding_passes.all %}
+        <div class="boarding-pass-card" style="margin-top: var(--space-xl);">
+          <div class="boarding-pass-main">
+            <p class="eyebrow">Boarding Pass</p>
+            <h3 style="margin-top: var(--space-xs);">{{ bp.ticket.passenger.full_name }}</h3>
+            <div class="boarding-pass-details">
+              <div><span>Flight</span><strong>{{ entry.leg.flight.flight_number }}</strong></div>
+              <div><span>Gate</span><strong>{{ entry.leg.flight.gate|default:"TBA" }}</strong></div>
+              <div><span>Seat</span><strong>{{ bp.seat.seat_number|default:"—" }}</strong></div>
+            </div>
+          </div>
+          <div class="boarding-pass-stub">
+            <p class="mono" style="color: var(--color-gold); font-size: var(--fs-h3);">{{ entry.leg.flight.origin.code }}→{{ entry.leg.flight.destination.code }}</p>
+            <p style="margin-top: var(--space-sm); font-size: var(--fs-small);">Group {{ bp.boarding_group }}</p>
+            <a href="{% url 'tickets:boarding_pass_download' bp.id %}" class="btn btn--gold btn--sm" style="margin-top: var(--space-md);" data-cursor="button">Download</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}
+    {% endwith %}
+
+    <div class="reveal-up" style="margin-bottom: var(--space-lg);">
+      <p class="eyebrow">Booking {{ booking.pnr }}</p>
+      <h1>Flights Available for Check-in</h1>
+    </div>
+
+    {% for entry in eligible_legs %}
+    <div class="trip-card reveal-up">
+      <div>
+        <div class="trip-route">{{ entry.leg.flight.origin.code }} → {{ entry.leg.flight.destination.code }}</div>
+        <div class="trip-meta">
+          <span><i class="fa-regular fa-calendar"></i> {{ entry.leg.flight.departure_time|date:"D, d M Y, H:i" }}</span>
+          <span><i class="fa-solid fa-plane"></i> {{ entry.leg.flight.flight_number }}</span>
+        </div>
+        {% if entry.already_checked_in %}
+          <p style="color: var(--color-success); margin-top: var(--space-sm); font-size: var(--fs-small);"><i class="fa-solid fa-circle-check"></i> Checked in</p>
+        {% elif not entry.window_open %}
+          <p style="color: var(--color-silver-dim); margin-top: var(--space-sm); font-size: var(--fs-small);">
+            Check-in opens {{ entry.opens_at|date:"d M, H:i" }} and closes {{ entry.closes_at|date:"d M, H:i" }}.
+          </p>
+        {% endif %}
+      </div>
+      <div class="trip-actions">
+        {% if not entry.already_checked_in and entry.window_open %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="booking_flight_id" value="{{ entry.leg.id }}">
+          <button type="submit" class="btn btn--gold btn--sm" data-cursor="button">Check In</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

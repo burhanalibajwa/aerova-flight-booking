@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Booking Confirmed — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tickets.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="success-shell" id="booking-success">
+  <div class="success-check">
+    <svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-16"></path></svg>
+  </div>
+  <h1 class="success-heading font-display">Your journey is confirmed.</h1>
+  <p class="success-pnr mono">Booking Reference: {{ booking.pnr }}</p>
+
+  <div class="success-ticket-card">
+    <div class="ticket-card">
+      <div class="ticket-card-header">
+        <span class="navbar-logo font-display">AEROVA</span>
+        <span class="pnr-tag">PNR {{ booking.pnr }}</span>
+      </div>
+      <div class="ticket-card-body">
+        {% for leg in booking.all_legs %}
+        <div class="ticket-leg">
+          <div class="ticket-leg-header">
+            <span>{{ leg.flight.airline.name }} {{ leg.flight.flight_number }}</span>
+            <span>{{ leg.flight.departure_time|date:"D, d M Y" }}</span>
+          </div>
+          <div class="ticket-route-row">
+            <div class="point">
+              <div class="code">{{ leg.flight.origin.code }}</div>
+              <div class="time">{{ leg.flight.departure_time|date:"H:i" }}</div>
+            </div>
+            <div class="ticket-route-line"><i class="fa-solid fa-plane"></i></div>
+            <div class="point">
+              <div class="code">{{ leg.flight.destination.code }}</div>
+              <div class="time">{{ leg.flight.arrival_time|date:"H:i" }}</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="success-actions">
+    {% for ticket in booking.tickets.all %}
+    <a href="{% url 'tickets:detail' ticket.ticket_number %}" class="btn btn--gold magnetic" data-cursor="button">View Ticket — {{ ticket.passenger.first_name }}</a>
+    {% endfor %}
+    <a href="{% url 'accounts:dashboard' %}" class="btn btn--outline-dark magnetic" data-cursor="button">Go to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

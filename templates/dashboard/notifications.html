@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Notifications — AEROVA{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  <div class="container" style="max-width: 700px;">
+    <div class="dashboard-header reveal-up">
+      <div class="dashboard-welcome">
+        <span>Account</span>
+        <h1>Notifications</h1>
+      </div>
+    </div>
+
+    {% for n in notifications %}
+    <div class="trip-card reveal-up" style="grid-template-columns: 1fr;">
+      <div>
+        <span class="status-badge">{{ n.get_notification_type_display }}</span>
+        <div class="trip-route" style="font-size: var(--fs-body-lg);">{{ n.title }}</div>
+        <p style="color: var(--color-silver-dim); font-size: var(--fs-small); margin-top: var(--space-2xs);">{{ n.message }}</p>
+        <p style="color: var(--color-silver-dim); font-size: var(--fs-micro); margin-top: var(--space-xs);">{{ n.created_at|date:"d M Y, H:i" }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-state reveal-up"><i class="fa-regular fa-bell"></i><p>No notifications yet.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

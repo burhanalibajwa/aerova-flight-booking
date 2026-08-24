@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ destination.name }} — AEROVA{% endblock %}
+{% block body_class %}has-dark-hero{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/destinations.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="destination-hero">
+  <img src="{{ destination.hero_image_url }}" alt="{{ destination.name }}">
+  <div class="destination-hero-content reveal-up">
+    <p class="eyebrow">{{ destination.airport.code }} &middot; {{ destination.airport.country }}</p>
+    <h1 class="font-display">{{ destination.name }}</h1>
+    <p class="tagline">{{ destination.tagline }}</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="destination-meta-grid reveal-up">
+      <div class="destination-meta-item">
+        <span>Best Time to Visit</span>
+        <strong>{{ destination.best_time_to_visit|default:"Year-round" }}</strong>
+      </div>
+      <div class="destination-meta-item">
+        <span>Starting Fare</span>
+        <strong>{{ DEFAULT_CURRENCY }} {{ destination.starting_price|floatformat:0|default:"—" }}</strong>
+      </div>
+      <div class="destination-meta-item">
+        <span>Nearest Airport</span>
+        <strong>{{ destination.airport.code }}</strong>
+      </div>
+      <div class="destination-meta-item">
+        <span>Time Zone</span>
+        <strong>{{ destination.airport.timezone }}</strong>
+      </div>
+    </div>
+
+    <p class="reveal-up" style="max-width: 70ch; font-size: var(--fs-body-lg); color: var(--color-silver-dim); margin-bottom: var(--space-xl);">{{ destination.description }}</p>
+
+    {% if destination.popular_attractions %}
+    <div class="section-head reveal-up"><div><p class="eyebrow">Popular Attractions</p></div></div>
+    <div class="attractions-grid reveal-up" style="margin-bottom: var(--space-2xl);">
+      {% for a in destination.popular_attractions %}
+      <div class="attraction-chip">{{ a }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if destination.gallery_image_urls %}
+    <div class="destination-list-grid" style="margin-bottom: var(--space-2xl);">
+      {% for img in destination.gallery_image_urls %}
+      <div class="destination-list-card reveal-up" style="height: 300px;">
+        <img src="{{ img }}" alt="{{ destination.name }} gallery" loading="lazy">
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="reveal-up" style="background: var(--color-navy); color: var(--color-white); border-radius: var(--radius-lg); padding: var(--space-xl); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: var(--space-md);">
+      <div>
+        <p class="eyebrow">Fly to {{ destination.name }}</p>
+        <h2 style="margin-top: var(--space-xs);">Starting from {{ DEFAULT_CURRENCY }} {{ destination.starting_price|floatformat:0 }}</h2>
+      </div>
+      <a href="{% url 'flights:results' %}?origin=LHE&destination={{ destination.airport.code }}&departure_date={% now 'Y-m-d' %}&cabin_class=economy&trip_type=one_way&adults=1"
+         class="btn btn--gold magnetic" data-cursor="button">Book Flight</a>
+    </div>
+
+    {% if related %}
+    <div class="section-head reveal-up" style="margin-top: var(--space-2xl);"><div><p class="eyebrow">You Might Also Like</p></div></div>
+    <div class="destination-list-grid">
+      {% for d in related %}
+      <a href="{{ d.get_absolute_url }}" class="destination-list-card reveal-up tilt-card" data-cursor="explore">
+        <img src="{{ d.hero_image_url }}" alt="{{ d.name }}" loading="lazy">
+        <div class="destination-list-card-body">
+          <h3 class="font-display" style="font-size: var(--fs-h3);">{{ d.name }}</h3>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

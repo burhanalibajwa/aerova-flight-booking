@@ -1,0 +1,15 @@
+{% if messages %}
+<div id="toast-stack" aria-live="polite">
+  {% for message in messages %}
+    <div class="toast toast--{{ message.tags|default:'info' }}" role="status">
+      <span class="toast-icon">
+        {% if message.tags == 'success' %}<i class="fa-solid fa-circle-check"></i>
+        {% elif message.tags == 'error' %}<i class="fa-solid fa-circle-exclamation"></i>
+        {% else %}<i class="fa-solid fa-circle-info"></i>{% endif %}
+      </span>
+      <span class="toast-text">{{ message }}</span>
+      <button class="toast-close" aria-label="Dismiss">&times;</button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

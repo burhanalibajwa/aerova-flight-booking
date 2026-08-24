@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Flight Search Results — AEROVA{% endblock %}
+{% block body_class %}results-page-body{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+<link rel="stylesheet" href="{% static 'css/flights.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container">
+
+    {% if error %}
+      <div class="no-results reveal-up">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h2>{{ error }}</h2>
+        <p style="color: var(--color-silver-dim); margin-top: var(--space-sm);">Try a new search from the homepage.</p>
+        <a href="{% url 'core:home' %}#booking" class="btn btn--outline-dark" style="margin-top: var(--space-lg);">Search Again</a>
+      </div>
+    {% else %}
+
+    <div class="results-summary reveal-up">
+      <div>
+        <p class="eyebrow">{% if leg == "return" %}Return Flight{% else %}Outbound Flight{% endif %}</p>
+        <h1>{{ origin.city }} <i class="fa-solid fa-arrow-right" style="font-size:0.6em; color: var(--color-silver-dim);"></i> {{ destination.city }}</h1>
+        <p class="route-line">{{ origin.code }} → {{ destination.code }} &middot; {{ search_date|date:"D, d M Y" }} &middot; {{ adults|add:children|add:infants }} passenger{{ adults|add:children|add:infants|pluralize }} &middot; {{ cabin_class|title }}</p>
+      </div>
+      <span class="mono" style="color: var(--color-silver-dim);">{{ result_count }} flight{{ result_count|pluralize }} found</span>
+    </div>
+
+    <div class="results-layout">
+      <aside class="filters-panel reveal-up">
+        <form method="get" id="filters-form">
+          <input type="hidden" name="origin" value="{{ origin.code }}">
+          <input type="hidden" name="destination" value="{{ destination.code }}">
+          <input type="hidden" name="departure_date" value="{{ departure_date }}">
+          {% if return_date %}<input type="hidden" name="return_date" value="{{ return_date }}">{% endif %}
+          <input type="hidden" name="cabin_class" value="{{ cabin_class }}">
+          <input type="hidden" name="trip_type" value="{{ trip_type }}">
+          <input type="hidden" name="leg" value="{{ leg }}">
+          <input type="hidden" name="adults" value="{{ adults }}">
+          <input type="hidden" name="children" value="{{ children }}">
+          <input type="hidden" name="infants" value="{{ infants }}">
+          <input type="hidden" name="sort" value="{{ sort }}">
+
+          <div class="filter-group">
+            <h4>Airlines</h4>
+            {% for code, name in available_airlines %}
+            <label class="filter-option">
+              <input type="checkbox" name="airline" value="{{ code }}" onchange="this.form.submit()"> {{ name }}
+            </label>
+            {% endfor %}
+          </div>
+
+          <div class="filter-group">
+            <h4>Stops</h4>
+            <label class="filter-option"><input type="checkbox" name="stops" value="0" onchange="this.form.submit()"> Non-stop</label>
+            <label class="filter-option"><input type="checkbox" name="stops" value="1" onchange="this.form.submit()"> 1 Stop</label>
+            <label class="filter-option"><input type="checkbox" name="stops" value="2+" onchange="this.form.submit()"> 2+ Stops</label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Departure Time</h4>
+            <label class="filter-option"><input type="radio" name="departure_window" value="" onchange="this.form.submit()" checked> Any time</label>
+            <label class="filter-option"><input type="radio" name="departure_window" value="morning" onchange="this.form.submit()"> Morning (5–12)</label>
+            <label class="filter-option"><input type="radio" name="departure_window" value="afternoon" onchange="this.form.submit()"> Afternoon (12–17)</label>
+            <label class="filter-option"><input type="radio" name="departure_window" value="evening" onchange="this.form.submit()"> Evening (17–21)</label>
+            <label class="filter-option"><input type="radio" name="departure_window" value="night" onchange="this.form.submit()"> Night (21–5)</label>
+          </div>
+        </form>
+      </aside>
+
+      <div>
+        <div class="sort-bar reveal-up">
+          <a href="?{{ query_string }}&sort=best" class="sort-chip {% if sort == 'best' %}is-active{% endif %}">Best</a>
+          <a href="?{{ query_string }}&sort=cheapest" class="sort-chip {% if sort == 'cheapest' %}is-active{% endif %}">Cheapest</a>
+          <a href="?{{ query_string }}&sort=fastest" class="sort-chip {% if sort == 'fastest' %}is-active{% endif %}">Fastest</a>
+          <a href="?{{ query_string }}&sort=departure" class="sort-chip {% if sort == 'departure' %}is-active{% endif %}">Departure Time</a>
+          <a href="?{{ query_string }}&sort=arrival" class="sort-chip {% if sort == 'arrival' %}is-active{% endif %}">Arrival Time</a>
+        </div>
+
+        {% if flights %}
+          {% for flight in flights %}
+          <div class="flight-card reveal-up">
+            <div>
+              <div class="flight-card-airline">
+                <span class="airline-badge">{{ flight.airline.code }}</span>
+                <div>
+                  <div>{{ flight.airline.name }}</div>
+                  <div class="flight-number">{{ flight.flight_number }} &middot; {{ flight.aircraft.name }}</div>
+                </div>
+              </div>
+              <div class="flight-route-row">
+                <div class="flight-route-point">
+                  <div class="time">{{ flight.departure_time|date:"H:i" }}</div>
+                  <div class="code">{{ flight.origin.code }}</div>
+                </div>
+                <div class="flight-route-line">
+                  <div class="duration">{{ flight.duration_display }}</div>
+                  <div class="line"><i class="fa-solid fa-plane"></i></div>
+                  <div class="stops">{{ flight.stops_display }}</div>
+                </div>
+                <div class="flight-route-point">
+                  <div class="time">{{ flight.arrival_time|date:"H:i" }}</div>
+                  <div class="code">{{ flight.destination.code }}</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="cabin">{{ flight.selected_fare.get_cabin_class_display }} &middot; {{ flight.selected_fare.baggage_allowance_kg }}kg</span>
+            </div>
+            <div class="flight-card-price">
+              <span class="cabin">From</span>
+              <div class="price">{{ DEFAULT_CURRENCY }} {{ flight.selected_fare.price|floatformat:0 }}</div>
+              <a href="{% url 'flights:detail' flight.id %}?{{ query_string }}" class="btn btn--outline-dark btn--sm" style="margin-top: var(--space-sm);">View Details</a>
+              <a href="{% url 'bookings:select_flight' flight.id %}?cabin_class={{ cabin_class }}&trip_type={{ trip_type }}&leg={{ leg }}&adults={{ adults }}&children={{ children }}&infants={{ infants }}&departure_date={{ departure_date }}&return_date={{ return_date }}"
+                 class="btn btn--gold btn--sm" style="margin-top: var(--space-sm);">Select Flight</a>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="no-results reveal-up">
+            <i class="fa-solid fa-plane-circle-exclamation"></i>
+            <h2>No flights found</h2>
+            <p style="color: var(--color-silver-dim); margin-top: var(--space-sm);">Try adjusting your filters or searching a different date.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

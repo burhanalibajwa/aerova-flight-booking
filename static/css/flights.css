@@ -1,0 +1,159 @@
+.results-page { background: var(--surface-light-alt); min-height: 100vh; padding-top: calc(var(--space-2xl) + 2rem); }
+
+.results-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.results-summary h1 { font-size: var(--fs-h2); }
+.results-summary .route-line { display: flex; align-items: center; gap: var(--space-xs); font-family: var(--font-mono); color: var(--color-silver-dim); }
+
+.results-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.filters-panel {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  position: sticky;
+  top: 100px;
+  box-shadow: var(--shadow-sm);
+}
+.filter-group { padding-block: var(--space-sm); border-bottom: 1px solid rgba(10,22,40,0.08); }
+.filter-group:last-child { border-bottom: none; }
+.filter-group h4 { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-xs); color: var(--color-silver-dim); }
+.filter-option { display: flex; align-items: center; gap: var(--space-2xs); font-size: var(--fs-small); padding-block: 0.3rem; cursor: pointer; }
+
+.sort-bar {
+  display: flex;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-md);
+  overflow-x: auto;
+}
+.sort-chip {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(10,22,40,0.14);
+  white-space: nowrap;
+}
+.sort-chip.is-active { background: var(--color-navy); color: var(--color-white); border-color: var(--color-navy); }
+
+.flight-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-md);
+  align-items: center;
+  margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft);
+}
+.flight-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.flight-card-airline { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.flight-card-airline .airline-badge {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--color-navy); color: var(--color-white);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.7rem;
+}
+.flight-card-airline .flight-number { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-silver-dim); }
+
+.flight-route-row { display: flex; align-items: center; gap: var(--space-md); }
+.flight-route-point { text-align: center; }
+.flight-route-point .time { font-family: var(--font-display); font-size: var(--fs-h3); }
+.flight-route-point .code { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-silver-dim); }
+
+.flight-route-line { flex: 1; position: relative; text-align: center; min-width: 120px; }
+.flight-route-line .duration { font-size: var(--fs-micro); color: var(--color-silver-dim); margin-bottom: 4px; }
+.flight-route-line .line { height: 1px; background: rgba(10,22,40,0.18); position: relative; }
+.flight-route-line .line i {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--color-white); color: var(--color-navy); padding: 0 6px; font-size: 0.75rem;
+}
+.flight-route-line .stops { font-size: var(--fs-micro); margin-top: 4px; color: var(--color-silver-dim); }
+
+.flight-card-price { text-align: right; }
+.flight-card-price .price { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--color-navy); }
+.flight-card-price .cabin { font-size: var(--fs-micro); color: var(--color-silver-dim); text-transform: uppercase; margin-bottom: var(--space-sm); display: block; }
+
+.no-results {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-md);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+}
+.no-results i { font-size: 2.5rem; color: var(--color-silver); margin-bottom: var(--space-md); }
+
+@media (max-width: 1100px) {
+  .results-layout { grid-template-columns: 1fr; }
+  .filters-panel { position: static; }
+}
+@media (max-width: 760px) {
+  .flight-card { grid-template-columns: 1fr; }
+  .flight-card-price { text-align: left; }
+  .flight-route-row { flex-direction: column; align-items: stretch; }
+  .flight-route-line { min-width: 0; }
+}
+
+/* ===================== FLIGHT DETAIL ===================== */
+.flight-detail-hero {
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding-block: var(--space-2xl);
+}
+
+.route-visual {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-block: var(--space-xl);
+}
+.route-visual .point { flex: 0 0 auto; text-align: center; }
+.route-visual .point .city { font-family: var(--font-display); font-size: var(--fs-h2); }
+.route-visual .point .code { font-family: var(--font-mono); color: var(--color-gold); }
+.route-visual .point .time { margin-top: var(--space-2xs); font-size: var(--fs-body-lg); }
+.route-visual .path { flex: 1; position: relative; height: 2px; background: rgba(255,255,255,0.2); }
+.route-visual .path i {
+  position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);
+  color: var(--color-gold); font-size: 1.4rem;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-block: var(--space-xl);
+}
+.detail-info-card {
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+.detail-info-card i { color: var(--color-gold); margin-bottom: var(--space-xs); font-size: 1.1rem; }
+.detail-info-card h4 { font-size: var(--fs-small); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-silver); margin-bottom: 4px; }
+.detail-info-card p { font-size: var(--fs-body); }
+
+.policy-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.policy-card { background: var(--surface-light-alt); border-radius: var(--radius-md); padding: var(--space-md); }
+.policy-card h4 { margin-bottom: var(--space-xs); }
+.policy-card p { color: var(--color-silver-dim); font-size: var(--fs-small); }
+
+@media (max-width: 900px) {
+  .route-visual { flex-direction: column; }
+  .route-visual .path { width: 2px; height: 60px; }
+  .detail-info-grid { grid-template-columns: repeat(2, 1fr); }
+  .policy-list { grid-template-columns: 1fr; }
+}

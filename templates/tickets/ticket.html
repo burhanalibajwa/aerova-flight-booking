@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}E-Ticket {{ ticket.ticket_number }} — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tickets.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ticket-page">
+  <div class="container">
+    <div class="ticket-card">
+      <div class="ticket-card-header">
+        <span class="navbar-logo font-display">AEROVA</span>
+        <span class="pnr-tag">PNR {{ booking.pnr }}</span>
+      </div>
+      <div class="ticket-card-body">
+        <div class="ticket-passenger">
+          <div>
+            <h2>{{ ticket.passenger.full_name }}</h2>
+            <span>{{ ticket.passenger.get_passenger_type_display }} &middot; Passport {{ ticket.passenger.passport_number }}</span>
+          </div>
+          <span class="mono" style="color: var(--color-silver-dim);">E-Ticket {{ ticket.ticket_number }}</span>
+        </div>
+
+        {% for leg in legs %}
+        <div class="ticket-leg">
+          <div class="ticket-leg-header">
+            <span>{{ leg.flight.airline.name }} {{ leg.flight.flight_number }} &middot; {{ leg.flight.aircraft.name }}</span>
+            <span>{{ leg.flight.departure_time|date:"D, d M Y" }}</span>
+          </div>
+          <div class="ticket-route-row">
+            <div class="point">
+              <div class="code">{{ leg.flight.origin.code }}</div>
+              <div class="time">{{ leg.flight.departure_time|date:"H:i" }}</div>
+            </div>
+            <div class="ticket-route-line"><i class="fa-solid fa-plane"></i></div>
+            <div class="point">
+              <div class="code">{{ leg.flight.destination.code }}</div>
+              <div class="time">{{ leg.flight.arrival_time|date:"H:i" }}</div>
+            </div>
+          </div>
+          <div class="ticket-leg-details">
+            <span><i class="fa-regular fa-clock"></i> {{ leg.flight.duration_display }}</span>
+            <span><i class="fa-solid fa-chair"></i> {{ leg.get_cabin_class_display }}</span>
+            <span><i class="fa-solid fa-door-open"></i> Terminal {{ leg.flight.terminal|default:"—" }} &middot; Gate {{ leg.flight.gate|default:"TBA" }}</span>
+          </div>
+        </div>
+        {% endfor %}
+
+        <div class="ticket-qr-row">
+          <div>
+            <p style="font-size: var(--fs-small); color: var(--color-silver-dim);">Complete online check-in 48 hours before departure to receive your boarding pass.</p>
+          </div>
+          <i class="fa-solid fa-qrcode" style="font-size: 2.5rem; color: var(--color-navy);"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-actions" style="max-width: 760px; margin-inline: auto;">
+      <a href="{% url 'tickets:download' ticket.ticket_number %}" class="btn btn--gold magnetic" data-cursor="button"><i class="fa-solid fa-download"></i>&nbsp; Download PDF</a>
+      <button type="button" class="btn btn--outline-dark" data-print><i class="fa-solid fa-print"></i>&nbsp; Print</button>
+      <a href="{% url 'accounts:dashboard' %}" class="btn btn--outline-dark">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

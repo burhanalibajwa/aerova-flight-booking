@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Add-Ons — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container">
+    <div class="reveal-up" style="margin-bottom: var(--space-lg);">
+      <p class="eyebrow">Step 3 of 4</p>
+      <h1>Enhance Your Journey</h1>
+      <p style="color: var(--color-silver-dim); margin-top: var(--space-xs);">Optional extras — add as many as you like.</p>
+    </div>
+
+    <form method="post" id="addons-app" data-currency="{{ booking.currency }}">
+      {% csrf_token %}
+      <div class="addons-grid reveal-up">
+        {% for addon in catalog %}
+        <div class="addon-card" data-price="{{ addon.price }}">
+          <div class="addon-card-image">
+            <img src="{{ addon.image_url }}" alt="{{ addon.name }}" loading="lazy">
+          </div>
+          <div class="addon-card-body">
+            <div class="addon-icon"><i class="fa-solid {{ addon.icon }}"></i></div>
+            <h4>{{ addon.name }}</h4>
+            <p>{{ addon.description }}</p>
+          </div>
+          <div class="addon-card-footer">
+            <span class="addon-price">{{ booking.currency }} {{ addon.price|floatformat:0 }}</span>
+            <div class="addon-stepper">
+              <button type="button" data-addon-dec><i class="fa-solid fa-minus"></i></button>
+              <input type="number" name="addon_{{ addon.id }}" value="{{ addon.initial_qty }}" min="0" max="9" readonly>
+              <button type="button" data-addon-inc><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="addons-total-bar reveal-up">
+        <span>Add-ons Total</span>
+        <strong id="addons-total">{{ booking.currency }} 0</strong>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top: var(--space-lg);">
+        <button type="submit" class="btn btn--gold magnetic" data-cursor="button">Continue to Review</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

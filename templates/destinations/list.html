@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Destinations — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/destinations.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: calc(var(--space-3xl) + 2rem);">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div>
+        <p class="eyebrow">Destinations</p>
+        <h1 style="font-family: var(--font-display); font-size: var(--fs-h1);">Every horizon, one airline.</h1>
+      </div>
+      <p>Ten cities across four continents — each one a reason to book your next AEROVA flight.</p>
+    </div>
+
+    <div class="destination-list-grid">
+      {% for d in destinations %}
+      <a href="{{ d.get_absolute_url }}" class="destination-list-card reveal-up tilt-card" data-cursor="explore">
+        <img src="{{ d.hero_image_url }}" alt="{{ d.name }}" loading="lazy">
+        <div class="destination-list-card-body">
+          <h3 class="font-display" style="font-size: var(--fs-h3);">{{ d.name }}</h3>
+          <p style="font-size: var(--fs-small); color: var(--color-silver); margin-top: 4px;">{{ d.tagline }}</p>
+          {% if d.starting_price %}<p class="price-tag" style="margin-top: var(--space-sm);">From {{ DEFAULT_CURRENCY }} {{ d.starting_price|floatformat:0 }}</p>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

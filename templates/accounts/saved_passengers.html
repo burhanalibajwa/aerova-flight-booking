@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Saved Travelers — AEROVA{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  <div class="container" style="max-width: 800px;">
+    <div class="dashboard-header reveal-up">
+      <div class="dashboard-welcome">
+        <span>Account</span>
+        <h1>Saved Travelers</h1>
+      </div>
+    </div>
+
+    {% for t in travelers %}
+    <div class="saved-traveler-card reveal-up">
+      <div>
+        <strong>{{ t.first_name }} {{ t.last_name }}</strong>
+        <p style="font-size: var(--fs-small); color: var(--color-silver-dim);">{{ t.nationality }} &middot; Passport {{ t.passport_number }}</p>
+      </div>
+      <form method="post" action="{% url 'accounts:delete_saved_passenger' t.id %}" onsubmit="return confirm('Remove this traveler?');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--outline-dark btn--sm" style="color: var(--color-error); border-color: rgba(209,85,74,0.3);">Remove</button>
+      </form>
+    </div>
+    {% empty %}
+    <div class="empty-state reveal-up">
+      <i class="fa-regular fa-address-card"></i>
+      <p>No saved travelers yet. Add one below to speed up future bookings.</p>
+    </div>
+    {% endfor %}
+
+    <div class="settings-form-card reveal-up" style="margin-top: var(--space-xl);">
+      <h3 style="margin-bottom: var(--space-md);">Add a Traveler</h3>
+      <form method="post">
+        {% csrf_token %}
+        <div class="settings-form-grid">
+          <div class="field"><label>{{ form.first_name.label }}</label>{{ form.first_name }}</div>
+          <div class="field"><label>{{ form.last_name.label }}</label>{{ form.last_name }}</div>
+          <div class="field"><label>{{ form.date_of_birth.label }}</label>{{ form.date_of_birth }}</div>
+          <div class="field"><label>{{ form.gender.label }}</label>{{ form.gender }}</div>
+          <div class="field"><label>{{ form.nationality.label }}</label>{{ form.nationality }}</div>
+          <div class="field"><label>{{ form.passport_number.label }}</label>{{ form.passport_number }}</div>
+          <div class="field"><label>{{ form.passport_expiry.label }}</label>{{ form.passport_expiry }}</div>
+        </div>
+        <button type="submit" class="btn btn--gold magnetic" style="margin-top: var(--space-md);" data-cursor="button">Save Traveler</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

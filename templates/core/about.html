@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About — AEROVA{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/experience.css' %}">{% endblock %}
+{% block content %}
+<section class="section section--dark" style="padding-top: calc(var(--space-3xl) + 2rem);">
+  <div class="container">
+    <p class="eyebrow reveal-up">About Aerova</p>
+    <h1 class="reveal-up" style="font-size: var(--fs-h1); max-width: 18ch; margin-top: var(--space-md);">Built by people who love flying, for people who love arriving.</h1>
+    <p class="reveal-up" style="max-width: 60ch; color: var(--color-silver); font-size: var(--fs-body-lg); margin-top: var(--space-lg);">
+      AEROVA was founded on a simple idea: air travel should feel considered, not chaotic. From our Lahore headquarters,
+      we now connect thirteen airports across four continents with a young, modern fleet and a service philosophy that
+      puts the passenger first at every step — booking, boarding, and beyond.
+    </p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="why-list" style="color: var(--color-white);">
+      <div class="why-item reveal-up">
+        <span class="why-index mono">01</span>
+        <h3 class="font-display">Our Origin</h3>
+        <p>AEROVA began as a regional carrier connecting Pakistan to the Gulf, and has since grown into a long-haul airline spanning Asia, Europe, and North America.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">02</span>
+        <h3 class="font-display">Our Fleet</h3>
+        <p>A modern mix of Airbus and Boeing widebodies, chosen for fuel efficiency, quiet cabins, and long range.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">03</span>
+        <h3 class="font-display">Our Promise</h3>
+        <p>Transparent fares, fair cancellation policies, and a support team that treats every booking like it matters — because it does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

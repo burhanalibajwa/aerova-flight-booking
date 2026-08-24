@@ -1,0 +1,63 @@
+{% load static %}
+<footer id="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="navbar-logo font-display">AEROVA</div>
+        <p>Your Journey Begins Above the Clouds. A premium flying experience built around comfort, precision, and quiet confidence.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Travel</h4>
+        <ul>
+          <li><a href="{% url 'core:home' %}#booking">Book Flight</a></li>
+          <li><a href="{% url 'destinations:list' %}">Destinations</a></li>
+          <li><a href="{% url 'bookings:manage_lookup' %}">Manage Booking</a></li>
+          <li><a href="{% url 'bookings:checkin_lookup' %}">Check-in</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="{% url 'core:about' %}">About AEROVA</a></li>
+          <li><a href="{% url 'core:contact' %}">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p style="font-size: var(--fs-small); color: var(--color-silver-dim);">Fare drops and new destinations, occasionally, never spam.</p>
+        <form id="newsletter-form" action="{% url 'core:newsletter_subscribe' %}" method="post">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <div class="footer-newsletter-msg" id="newsletter-msg"></div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {% now "Y" %} AEROVA Airlines. All Rights Reserved.</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

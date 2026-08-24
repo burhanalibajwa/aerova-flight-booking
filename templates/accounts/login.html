@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login — AEROVA{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=1200&q=80" alt="Aircraft cabin interior">
+    <div class="auth-visual-content reveal-up">
+      <h2 class="font-display">Welcome back to the sky.</h2>
+      <p>Manage your trips, save your travelers, and check in — all from your AEROVA account.</p>
+    </div>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-form-card reveal-up">
+      <div class="navbar-logo font-display">AEROVA</div>
+      <h1>Sign In</h1>
+      <p class="auth-subtitle">Access your bookings and profile.</p>
+
+      {% if form.non_field_errors %}
+        <div class="field-error" style="margin-bottom: var(--space-md);">{{ form.non_field_errors|join:" " }}</div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="field">
+          <label>Username</label>
+          {{ form.username }}
+          {% if form.username.errors %}<div class="field-error">{{ form.username.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>Password</label>
+          {{ form.password }}
+          {% if form.password.errors %}<div class="field-error">{{ form.password.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div style="text-align:right; margin-bottom: var(--space-md);">
+          <a href="{% url 'accounts:password_reset' %}" style="font-size: var(--fs-small); color: var(--color-silver-dim);">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn--gold btn--block magnetic" data-cursor="button">Sign In</button>
+      </form>
+
+      <p class="auth-switch">New to AEROVA? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+      <p class="auth-switch" style="margin-top: var(--space-sm); font-size: var(--fs-micro);">Demo login: demo.traveler / AerovaDemo123!</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

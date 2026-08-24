@@ -1,0 +1,18 @@
+# --- Core framework ---
+Django==5.1.4
+
+# --- REST API ---
+djangorestframework==3.17.2
+django-filter==25.1
+django-cors-headers==4.9.0
+
+# --- Database ---
+psycopg2-binary==2.9.12
+
+# --- Configuration ---
+python-dotenv==1.2.3
+
+# --- Media / documents ---
+Pillow==12.3.0
+reportlab==5.0.1
+qrcode==8.2

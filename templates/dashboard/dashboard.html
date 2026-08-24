@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard — AEROVA{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  <div class="container" id="dashboard-app">
+    <div class="dashboard-header reveal-up">
+      <div class="dashboard-welcome">
+        <span>Welcome back</span>
+        <h1>{{ request.user.first_name|default:request.user.username }}</h1>
+      </div>
+      <div class="notification-bell-wrap">
+        <button id="notification-bell" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          {% if unread_count %}<span class="badge">{{ unread_count }}</span>{% endif %}
+        </button>
+        <div id="notification-panel">
+          {% for n in notifications %}
+          <div class="notification-item">
+            <h5>{{ n.title }}</h5>
+            <p>{{ n.message }}</p>
+          </div>
+          {% empty %}
+          <div class="notification-item"><p>No notifications yet.</p></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-tabs reveal-up">
+      <button class="dashboard-tab" data-tab="upcoming">Upcoming Trips</button>
+      <button class="dashboard-tab" data-tab="past">Past Trips</button>
+      <button class="dashboard-tab" data-tab="travelers">Saved Travelers</button>
+    </div>
+
+    <div class="dashboard-panel" data-panel="upcoming">
+      {% for booking in upcoming_bookings %}
+      <div class="trip-card">
+        <div>
+          <span class="status-badge">{{ booking.get_status_display }}</span>
+          <div class="trip-route">{{ booking.outbound_leg.flight.origin.city }} → {{ booking.outbound_leg.flight.destination.city }}</div>
+          <div class="trip-meta">
+            <span><i class="fa-regular fa-calendar"></i> {{ booking.outbound_leg.flight.departure_time|date:"d M Y, H:i" }}</span>
+            <span><i class="fa-solid fa-plane"></i> {{ booking.outbound_leg.flight.flight_number }}</span>
+            <span class="mono">PNR {{ booking.pnr }}</span>
+          </div>
+        </div>
+        <div class="trip-actions">
+          {% with t=booking.tickets.first %}
+          {% if t %}<a href="{% url 'tickets:detail' t.ticket_number %}" class="btn btn--outline-dark btn--sm">View Ticket</a>{% endif %}
+          {% endwith %}
+          <a href="{% url 'bookings:manage_detail' booking.pnr %}" class="btn btn--outline-dark btn--sm">Manage Booking</a>
+          <a href="{% url 'bookings:checkin_detail' booking.pnr %}" class="btn btn--gold btn--sm">Check-in</a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state"><i class="fa-regular fa-paper-plane"></i><p>No upcoming trips. Time to book one.</p></div>
+      {% endfor %}
+    </div>
+
+    <div class="dashboard-panel" data-panel="past">
+      {% for booking in past_bookings %}
+      <div class="trip-card">
+        <div>
+          <span class="status-badge {% if booking.status == 'cancelled' %}is-cancelled{% endif %}">{{ booking.get_status_display }}</span>
+          <div class="trip-route">{% if booking.outbound_leg %}{{ booking.outbound_leg.flight.origin.city }} → {{ booking.outbound_leg.flight.destination.city }}{% else %}Booking {{ booking.pnr }}{% endif %}</div>
+          <div class="trip-meta">
+            {% if booking.outbound_leg %}<span><i class="fa-regular fa-calendar"></i> {{ booking.outbound_leg.flight.departure_time|date:"d M Y" }}</span>{% endif %}
+            <span class="mono">PNR {{ booking.pnr }}</span>
+          </div>
+        </div>
+        <div class="trip-actions">
+          <a href="{% url 'bookings:manage_detail' booking.pnr %}" class="btn btn--outline-dark btn--sm">View</a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state"><i class="fa-regular fa-clock"></i><p>No past trips yet.</p></div>
+      {% endfor %}
+    </div>
+
+    <div class="dashboard-panel" data-panel="travelers">
+      {% for t in saved_passengers %}
+      <div class="saved-traveler-card">
+        <div>
+          <strong>{{ t.first_name }} {{ t.last_name }}</strong>
+          <p style="font-size: var(--fs-small); color: var(--color-silver-dim);">{{ t.nationality }} &middot; Passport {{ t.passport_number }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state"><i class="fa-regular fa-address-card"></i><p>No saved travelers yet.</p></div>
+      {% endfor %}
+      <a href="{% url 'accounts:saved_passengers' %}" class="btn-ghost-link" style="margin-top: var(--space-md); display:inline-block;">Manage Travelers &rarr;</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

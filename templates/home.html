@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AEROVA — The World Is Waiting{% endblock %}
+{% block body_class %}home-page has-dark-hero{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/hero.css' %}">
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+<link rel="stylesheet" href="{% static 'css/destinations.css' %}">
+<link rel="stylesheet" href="{% static 'css/experience.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<nav id="chapter-nav" aria-hidden="true">
+  <span class="chapter-current">01</span>
+  <div class="chapter-track">
+    <div class="chapter-progress"></div>
+    <i class="fa-solid fa-plane chapter-plane"></i>
+  </div>
+  <span class="chapter-label">Journey</span>
+</nav>
+
+<!-- ============== CHAPTER 01 — HERO ============== -->
+<section id="hero" data-chapter="01" data-chapter-label="Journey">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80" alt="Aircraft wing above clouds at sunrise">
+  </div>
+  <i class="fa-solid fa-cloud hero-cloud hero-cloud--1"></i>
+  <i class="fa-solid fa-cloud hero-cloud hero-cloud--2"></i>
+  <i class="fa-solid fa-cloud hero-cloud hero-cloud--3"></i>
+  <i class="fa-solid fa-plane-up hero-plane"></i>
+
+  <div class="container hero-content">
+    <p class="eyebrow hero-eyebrow">Aerova Airlines</p>
+    <h1 class="hero-heading font-display">
+      <span class="reveal-line"><span data-split-chars>THE WORLD</span></span>
+      <span class="reveal-line"><span data-split-chars>IS WAITING.</span></span>
+    </h1>
+    <p class="hero-subheading">Fly farther. Travel smarter. Experience more.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn--gold magnetic" data-cursor="button">Book a Flight</a>
+      <a href="{% url 'destinations:list' %}" class="btn btn--outline magnetic" data-cursor="button">Explore Destinations</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span>Scroll</span>
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 02 — FIND YOUR FLIGHT ============== -->
+<section id="booking" class="section section--tight" data-chapter="02" data-chapter-label="Find Your Flight">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div>
+        <p class="eyebrow">03 — Find Your Flight</p>
+        <h2>Where will you go?</h2>
+      </div>
+    </div>
+
+    <form class="booking-card flight-search-form form-dark" action="{% url 'flights:results' %}" method="get">
+      <div class="trip-type-toggle" role="radiogroup" aria-label="Trip type">
+        <input type="radio" name="trip_type" id="trip-round" value="round_trip" checked>
+        <label for="trip-round">Round Trip</label>
+        <input type="radio" name="trip_type" id="trip-one" value="one_way">
+        <label for="trip-one">One Way</label>
+        <input type="radio" name="trip_type" id="trip-multi" value="multi_city">
+        <label for="trip-multi">Multi-City</label>
+      </div>
+
+      <div class="search-grid">
+        <div class="field">
+          <label>From</label>
+          <div class="airport-select-wrapper">
+            <div class="airport-select" data-role="origin">
+              <select name="origin" required>
+                {% for a in airports %}<option value="{{ a.code }}" {% if a.code == "LHE" %}selected{% endif %}>{{ a.code }} — {{ a.city }}</option>{% endfor %}
+              </select>
+              <button type="button" class="airport-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="airport-select-label">LHE — Lahore</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="airport-select-panel" role="listbox">
+                <input type="search" placeholder="Search city or code" aria-label="Search airports">
+                {% for a in airports %}
+                <div class="airport-option" data-code="{{ a.code }}" data-city="{{ a.city }}">
+                  <span><strong>{{ a.code }}</strong> {{ a.city }}</span>
+                  <span>{{ a.country }}</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            <button type="button" class="airport-swap-btn" aria-label="Swap origin and destination">
+              <i class="fa-solid fa-right-left"></i>
+            </button>
+            <div class="airport-select" data-role="destination">
+              <select name="destination" required>
+                {% for a in airports %}<option value="{{ a.code }}" {% if a.code == "DXB" %}selected{% endif %}>{{ a.code }} — {{ a.city }}</option>{% endfor %}
+              </select>
+              <button type="button" class="airport-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="airport-select-label">DXB — Dubai</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="airport-select-panel" role="listbox">
+                <input type="search" placeholder="Search city or code" aria-label="Search airports">
+                {% for a in airports %}
+                <div class="airport-option" data-code="{{ a.code }}" data-city="{{ a.city }}">
+                  <span><strong>{{ a.code }}</strong> {{ a.city }}</span>
+                  <span>{{ a.country }}</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="departure_date">Departure</label>
+          <input type="date" name="departure_date" id="departure_date" required>
+        </div>
+
+        <div class="field return-date-field">
+          <label for="return_date">Return</label>
+          <input type="date" name="return_date" id="return_date">
+        </div>
+
+        <div class="field">
+          <label>Passengers</label>
+          <div class="passenger-select">
+            <button type="button" class="passenger-select-trigger">
+              <span class="passenger-select-label">1 Passenger</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <input type="hidden" name="adults" value="1">
+            <input type="hidden" name="children" value="0">
+            <input type="hidden" name="infants" value="0">
+            <div class="passenger-select-panel">
+              <div class="passenger-count-row">
+                <span class="count-label">Adults <span class="count-sub">12+ years</span></span>
+                <div class="count-stepper">
+                  <button type="button" data-count-key="adults" data-count-step="-1"><i class="fa-solid fa-minus"></i></button>
+                  <span data-count-display="adults">1</span>
+                  <button type="button" data-count-key="adults" data-count-step="1"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+              <div class="passenger-count-row">
+                <span class="count-label">Children <span class="count-sub">2–11 years</span></span>
+                <div class="count-stepper">
+                  <button type="button" data-count-key="children" data-count-step="-1"><i class="fa-solid fa-minus"></i></button>
+                  <span data-count-display="children">0</span>
+                  <button type="button" data-count-key="children" data-count-step="1"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+              <div class="passenger-count-row">
+                <span class="count-label">Infants <span class="count-sub">Under 2 years</span></span>
+                <div class="count-stepper">
+                  <button type="button" data-count-key="infants" data-count-step="-1"><i class="fa-solid fa-minus"></i></button>
+                  <span data-count-display="infants">0</span>
+                  <button type="button" data-count-key="infants" data-count-step="1"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cabin_class">Cabin Class</label>
+          <select name="cabin_class" id="cabin_class">
+            <option value="economy">Economy</option>
+            <option value="premium_economy">Premium Economy</option>
+            <option value="business">Business</option>
+            <option value="first">First Class</option>
+          </select>
+        </div>
+
+        <div class="search-submit-row">
+          <button type="submit" class="btn btn--gold magnetic" data-cursor="button">
+            <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Search Flights
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="search-overlay" aria-hidden="true">
+  <i class="fa-solid fa-plane overlay-plane"></i>
+  <p>Finding your perfect journey&hellip;</p>
+</div>
+
+<!-- ============== CHAPTER 03 — DESTINATIONS ============== -->
+<section id="destinations-gallery" data-chapter="03" data-chapter-label="Destinations">
+  <div class="gallery-head">
+    <div>
+      <p class="eyebrow">02 — Destinations</p>
+      <h2 class="font-display">Discover more.</h2>
+    </div>
+    <p>Ten horizons, one airline. Every AEROVA route is a reason to leave sooner.</p>
+  </div>
+  <div class="destinations-track">
+    {% for d in destinations %}
+    <a href="{{ d.get_absolute_url }}" class="destination-card tilt-card" data-cursor="explore">
+      <img src="{{ d.hero_image_url }}" alt="{{ d.name }}" loading="lazy">
+      <div class="destination-card-body">
+        <span class="destination-card-index mono">0{{ forloop.counter }}</span>
+        <h3 class="font-display">{{ d.name }}</h3>
+        <p class="destination-card-tagline">{{ d.tagline }}</p>
+        {% if d.starting_price %}<p class="destination-card-price">From {{ DEFAULT_CURRENCY }} {{ d.starting_price|floatformat:0 }}</p>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============== CHAPTER 04 — EXPERIENCE / FLEET ============== -->
+<section class="section" data-chapter="04" data-chapter-label="Experience">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div>
+        <p class="eyebrow">04 — Experience</p>
+        <h2>Travel differently.</h2>
+      </div>
+      <p>Every AEROVA cabin is built around quiet, considered comfort — from the seat you choose to the meal you're served.</p>
+    </div>
+  </div>
+
+  <div id="fleet" class="section section--tight">
+    <div class="container">
+      <p class="eyebrow reveal-up">Meet the Fleet</p>
+      <h2 class="reveal-up" style="margin-top: var(--space-xs);">Modern aircraft, built for distance.</h2>
+
+      <div class="fleet-track" style="margin-top: var(--space-xl);">
+        {% for craft in fleet %}
+        <article class="fleet-card reveal-up">
+          <div class="fleet-card-image">
+            <img src="{{ craft.display_image }}" alt="{{ craft.name }}" loading="lazy">
+          </div>
+          <div class="fleet-card-body">
+            <h3 class="font-display">{{ craft.name }}</h3>
+            <div class="fleet-stats">
+              <div class="fleet-stat"><span>Range</span><strong>{{ craft.range_km|floatformat:0 }} km</strong></div>
+              <div class="fleet-stat"><span>Speed</span><strong>{{ craft.cruising_speed_kmh }} km/h</strong></div>
+              <div class="fleet-stat"><span>Seats</span><strong>{{ craft.total_passengers }}</strong></div>
+            </div>
+            <div class="fleet-features">
+              {% for f in craft.features %}<span>{{ f }}</span>{% endfor %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="fleet-controls">
+        <div class="fleet-dots">
+          {% for craft in fleet %}<button class="fleet-dot" aria-label="Go to aircraft {{ forloop.counter }}"></button>{% endfor %}
+        </div>
+        <div class="fleet-nav">
+          <button class="fleet-nav--prev" aria-label="Previous aircraft"><i class="fa-solid fa-arrow-left"></i></button>
+          <button class="fleet-nav--next" aria-label="Next aircraft"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 05 — WHY AEROVA ============== -->
+<section id="why-aerova" class="section" data-chapter="05" data-chapter-label="Why Aerova">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div>
+        <p class="eyebrow">05 — Why Aerova</p>
+        <h2>More than a flight.</h2>
+      </div>
+    </div>
+
+    <div class="why-list">
+      <div class="why-item reveal-up">
+        <span class="why-index mono">01</span>
+        <h3 class="font-display">Seamless Journeys</h3>
+        <p>From booking to boarding, every step is designed to disappear into the background — so the only thing you notice is the trip ahead.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">02</span>
+        <h3 class="font-display">Exceptional Comfort</h3>
+        <p>Wider seats, quieter cabins, and a service pace that never feels rushed — comfort built for long-haul and short-hop alike.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">03</span>
+        <h3 class="font-display">Global Connectivity</h3>
+        <p>Thirteen airports, four continents, one loyalty program — AEROVA connects the places that matter to you.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">04</span>
+        <h3 class="font-display">Modern Fleet</h3>
+        <p>A young, fuel-efficient fleet of Airbus and Boeing widebodies, kept to a standard our engineers are quietly obsessive about.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">05</span>
+        <h3 class="font-display">Award-Winning Service</h3>
+        <p>Recognised for cabin crew excellence and on-time performance across every region we fly.</p>
+      </div>
+      <div class="why-item reveal-up">
+        <span class="why-index mono">06</span>
+        <h3 class="font-display">Passenger First</h3>
+        <p>Every policy, from refunds to rebooking, is written with one question in mind: what would actually help the passenger?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 06 — SPECIAL OFFERS + FINAL CTA ============== -->
+<section class="section" data-chapter="06" data-chapter-label="Book Your Journey">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <div>
+        <p class="eyebrow">06 — Book Your Journey</p>
+        <h2>Your next adventure.</h2>
+      </div>
+      <p>A handful of fares worth booking today.</p>
+    </div>
+
+    <div class="offers-grid">
+      {% for offer in offers %}
+      <a href="{% url 'flights:results' %}?origin={{ offer.origin.code }}&destination={{ offer.destination.code }}&departure_date={% now 'Y-m-d' %}&cabin_class=economy&trip_type=one_way&adults=1"
+         class="offer-card reveal-up tilt-card">
+        <img src="{{ offer.display_image }}" alt="{{ offer.title }}" loading="lazy">
+        <div class="offer-card-body">
+          <p class="offer-route font-display">{{ offer.title }}</p>
+          <p class="offer-price mono">From {{ DEFAULT_CURRENCY }} {{ offer.starting_price|floatformat:0 }}</p>
+          <span class="btn btn--outline btn--sm">Book Now</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="final-cta">
+  <div class="container">
+    <p class="eyebrow reveal-fade" style="justify-content:center;">Aerova Airlines</p>
+    <h2 class="reveal-fade">Your journey begins above the clouds.</h2>
+    <div class="final-cta-actions">
+      <a href="#booking" class="btn btn--gold magnetic" data-cursor="button">Book a Flight</a>
+      <a href="{% url 'destinations:list' %}" class="btn btn--outline magnetic" data-cursor="button">Explore Destinations</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.getElementById("nav-search-trigger")?.setAttribute("data-fallback-url", "{% url 'core:home' %}#booking");
+</script>
+{% endblock %}

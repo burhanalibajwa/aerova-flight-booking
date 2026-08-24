@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Review Your Booking — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container" style="max-width: 900px;">
+    <div class="reveal-up" style="margin-bottom: var(--space-lg);">
+      <p class="eyebrow">Step 4 of 4</p>
+      <h1>Review Your Booking</h1>
+    </div>
+
+    <div class="review-section reveal-up">
+      <h3>Itinerary</h3>
+      {% for leg in legs %}
+      <div class="review-row">
+        <span>{{ leg.flight.airline.name }} {{ leg.flight.flight_number }} &middot; {{ leg.flight.origin.code }} → {{ leg.flight.destination.code }}</span>
+        <span>{{ leg.flight.departure_time|date:"d M Y, H:i" }} &middot; {{ leg.get_cabin_class_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="review-section reveal-up">
+      <h3>Passengers</h3>
+      {% for p in passengers %}
+      <div class="review-row">
+        <span>{{ p.full_name }} ({{ p.get_passenger_type_display }})</span>
+        <span>{{ p.passport_number }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if seat_reservations %}
+    <div class="review-section reveal-up">
+      <h3>Seats</h3>
+      {% for r in seat_reservations %}
+      <div class="review-row">
+        <span>{{ r.passenger.full_name }} &middot; {{ r.flight.origin.code }} → {{ r.flight.destination.code }}</span>
+        <span>Seat {{ r.seat.seat_number }}{% if r.seat.extra_price > 0 %} (+{{ booking.currency }} {{ r.seat.extra_price|floatformat:0 }}){% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if booking_addons %}
+    <div class="review-section reveal-up">
+      <h3>Add-Ons</h3>
+      {% for ba in booking_addons %}
+      <div class="review-row">
+        <span>{{ ba.addon.name }} &times;{{ ba.quantity }}</span>
+        <span>{{ booking.currency }} {{ ba.subtotal|floatformat:0 }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="review-section reveal-up">
+      <h3>Price Breakdown</h3>
+      <div class="review-row"><span>Fares &amp; Seats</span><span>{{ booking.currency }} {{ booking.subtotal|floatformat:0 }}</span></div>
+      <div class="review-row"><span>Add-ons</span><span>{{ booking.currency }} {{ booking.addons_total|floatformat:0 }}</span></div>
+      <div class="review-row"><span>Taxes &amp; Fees</span><span>{{ booking.currency }} {{ booking.taxes|floatformat:0 }}</span></div>
+    </div>
+
+    <div class="review-total-bar reveal-up">
+      <span>Total Due</span>
+      <strong>{{ booking.currency }} {{ booking.total|floatformat:0 }}</strong>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-top: var(--space-lg);">
+      <a href="{% url 'payments:checkout' %}" class="btn btn--gold magnetic" data-cursor="button">Proceed to Payment</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

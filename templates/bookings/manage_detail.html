@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Booking {{ booking.pnr }} — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container" style="max-width: 900px;">
+    <div class="reveal-up" style="margin-bottom: var(--space-lg); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap: var(--space-md);">
+      <div>
+        <p class="eyebrow">Booking {{ booking.pnr }}</p>
+        <h1>Manage Your Booking</h1>
+      </div>
+      <span class="status-badge {% if booking.status == 'cancelled' %}is-cancelled{% endif %}">{{ booking.get_status_display }}</span>
+    </div>
+
+    <div class="review-section reveal-up">
+      <h3>Itinerary</h3>
+      {% for leg in legs %}
+      <div class="review-row">
+        <span>{{ leg.flight.airline.name }} {{ leg.flight.flight_number }} &middot; {{ leg.flight.origin.code }} → {{ leg.flight.destination.code }}</span>
+        <span>{{ leg.flight.departure_time|date:"d M Y, H:i" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="review-section reveal-up">
+      <h3>Passengers</h3>
+      {% for p in passengers %}
+      <div class="review-row"><span>{{ p.full_name }}</span><span>{{ p.get_passenger_type_display }}</span></div>
+      {% endfor %}
+    </div>
+
+    {% if seat_reservations %}
+    <div class="review-section reveal-up">
+      <h3>Seats</h3>
+      {% for r in seat_reservations %}
+      <div class="review-row"><span>{{ r.passenger.full_name }}</span><span>Seat {{ r.seat.seat_number }} &middot; {{ r.flight.origin.code }} → {{ r.flight.destination.code }}</span></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="review-section reveal-up">
+      <h3>Payment</h3>
+      {% if payment %}
+      <div class="review-row"><span>{{ payment.get_method_display }} &middot; {{ payment.transaction_reference }}</span><span>{{ payment.currency }} {{ payment.amount|floatformat:0 }} — {{ payment.get_status_display }}</span></div>
+      {% else %}
+      <p style="color: var(--color-silver-dim);">No successful payment on record.</p>
+      {% endif %}
+    </div>
+
+    <div style="display:flex; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-lg);">
+      {% for ticket in booking.tickets.all %}
+      <a href="{% url 'tickets:download' ticket.ticket_number %}" class="btn btn--outline-dark" data-cursor="button"><i class="fa-solid fa-download"></i>&nbsp; Ticket — {{ ticket.passenger.first_name }}</a>
+      {% endfor %}
+      {% if booking.status == 'confirmed' %}
+      <a href="{% url 'bookings:checkin_detail' booking.pnr %}" class="btn btn--outline-dark" data-cursor="button">Check-in</a>
+      <form method="post" action="{% url 'bookings:cancel_booking' booking.pnr %}" onsubmit="return confirm('Cancel this booking? This cannot be undone.');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--outline-dark" style="color: var(--color-error); border-color: rgba(209,85,74,0.4);">Cancel Booking</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+/* ===================== FLEET ===================== */
+#fleet { background: var(--surface-light-alt); }
+
+.fleet-track {
+  display: flex;
+  gap: var(--space-lg);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-md);
+  scrollbar-width: none;
+}
+.fleet-track::-webkit-scrollbar { display: none; }
+
+.fleet-card {
+  flex: 0 0 auto;
+  width: min(760px, 88vw);
+  scroll-snap-align: start;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.fleet-card-image { position: relative; height: 100%; min-height: 320px; }
+.fleet-card-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.fleet-card-body { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-md); }
+.fleet-card-body h3 { font-size: var(--fs-h3); }
+
+.fleet-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+.fleet-stat span { display: block; font-size: var(--fs-micro); color: var(--color-silver-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.fleet-stat strong { font-family: var(--font-mono); font-size: var(--fs-body-lg); }
+
+.fleet-features { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.fleet-features span {
+  font-size: var(--fs-micro);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface-light-alt);
+  border: 1px solid rgba(10,22,40,0.08);
+}
+
+.fleet-controls { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-md); }
+.fleet-dots { display: flex; gap: var(--space-2xs); }
+.fleet-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(10,22,40,0.2); }
+.fleet-dot.is-active { background: var(--color-gold); width: 22px; border-radius: 4px; transition: all var(--dur-fast) var(--ease-soft); }
+.fleet-nav { display: flex; gap: var(--space-xs); }
+.fleet-nav button {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(10,22,40,0.16);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.fleet-nav button:hover { background: var(--surface-light-alt); }
+
+@media (max-width: 900px) {
+  .fleet-card { grid-template-columns: 1fr; }
+  .fleet-card-image { min-height: 220px; }
+}
+
+/* ===================== WHY AEROVA ===================== */
+#why-aerova { background: var(--color-navy); color: var(--color-white); }
+
+.why-list { display: flex; flex-direction: column; }
+.why-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  padding-block: var(--space-lg);
+  border-top: var(--border-hairline);
+}
+.why-item:last-child { border-bottom: var(--border-hairline); }
+.why-index { font-family: var(--font-mono); color: var(--color-gold); font-size: var(--fs-small); }
+.why-item h3 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.why-item p { color: var(--color-silver); max-width: 46ch; }
+
+@media (max-width: 900px) {
+  .why-item { grid-template-columns: 1fr; gap: var(--space-xs); }
+}
+
+/* ===================== SPECIAL OFFERS ===================== */
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+.offer-card {
+  position: relative;
+  height: 380px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: var(--color-white);
+}
+.offer-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.offer-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,22,40,0.1) 30%, rgba(10,22,40,0.92) 100%);
+}
+.offer-card-body { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-md); z-index: 1; }
+.offer-card .offer-route { font-family: var(--font-display); font-size: var(--fs-h3); }
+.offer-card .offer-price { font-family: var(--font-mono); color: var(--color-gold); margin-block: var(--space-2xs) var(--space-sm); }
+
+@media (max-width: 1100px) { .offers-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .offers-grid { grid-template-columns: 1fr; } }
+
+/* ===================== FINAL CTA ===================== */
+#final-cta {
+  background: var(--color-navy);
+  color: var(--color-white);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#final-cta h2 { font-size: var(--fs-hero); text-transform: uppercase; max-width: 16ch; margin-inline: auto; }
+#final-cta .final-cta-actions { margin-top: var(--space-xl); display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; }

@@ -1,0 +1,113 @@
+.seat-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.seat-tabs { display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); flex-wrap: wrap; }
+.seat-leg-tab, .seat-passenger-tab {
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(10,22,40,0.16);
+  font-size: var(--fs-small);
+}
+.seat-leg-tab.is-active, .seat-passenger-tab.is-active {
+  background: var(--color-navy); color: var(--color-white); border-color: var(--color-navy);
+}
+
+.seat-legend { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.seat-legend-item { display: flex; align-items: center; gap: var(--space-2xs); font-size: var(--fs-micro); color: var(--color-silver-dim); }
+.seat-legend-swatch { width: 18px; height: 18px; border-radius: 4px; }
+.seat-legend-swatch.available { background: var(--surface-light-alt); border: 1px solid rgba(10,22,40,0.2); }
+.seat-legend-swatch.selected { background: var(--color-gold); }
+.seat-legend-swatch.occupied { background: var(--color-silver); }
+.seat-legend-swatch.premium { background: var(--color-sky-soft); }
+.seat-legend-swatch.exit { background: var(--color-success); opacity: 0.6; }
+
+.seat-map-shell {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.seat-map-shell::before {
+  content: "";
+  position: absolute;
+  top: -18px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 18px solid var(--color-white);
+}
+
+.seat-cabin-section { margin-bottom: var(--space-lg); }
+.seat-cabin-section h4 {
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-silver-dim);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.seat-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.seat-row-number { width: 24px; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-silver-dim); text-align: right; }
+.seat-aisle { width: 24px; }
+
+.seat-btn {
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform var(--dur-fast) var(--ease-soft);
+}
+.seat-btn--available { background: var(--surface-light-alt); border: 1px solid rgba(10,22,40,0.14); }
+.seat-btn--available:hover { transform: scale(1.08); border-color: var(--color-gold); }
+.seat-btn--premium.seat-btn--available { background: rgba(139, 176, 245, 0.25); }
+.seat-btn--exit.seat-btn--available { background: rgba(63, 174, 114, 0.18); }
+.seat-btn--mine { background: var(--color-gold); color: var(--color-navy); font-weight: 700; }
+.seat-btn--occupied, .seat-btn--taken-by-party { background: var(--color-silver); color: var(--color-white); cursor: not-allowed; opacity: 0.7; }
+
+#seat-error {
+  background: rgba(209, 85, 74, 0.1);
+  color: var(--color-error);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  transition: opacity var(--dur-fast) var(--ease-soft);
+}
+#seat-error.is-visible { opacity: 1; height: auto; padding: var(--space-sm); }
+
+.seat-summary-panel {
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  position: sticky;
+  top: 100px;
+}
+.seat-summary-panel h3 { margin-bottom: var(--space-md); }
+.seat-summary-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: var(--fs-small);
+}
+.seat-summary-row em { display: block; font-style: normal; font-size: var(--fs-micro); color: var(--color-silver-dim); }
+.seat-summary-value { font-family: var(--font-mono); color: var(--color-gold); }
+.seat-summary-price { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-silver); }
+
+@media (max-width: 1000px) {
+  .seat-layout { grid-template-columns: 1fr; }
+  .seat-summary-panel { position: static; }
+  .seat-btn { width: 32px; height: 32px; }
+}

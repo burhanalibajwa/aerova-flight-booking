@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/payments.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+  <div class="container">
+    <div class="reveal-up" style="margin-bottom: var(--space-lg);">
+      <p class="eyebrow">Secure Checkout</p>
+      <h1>Confirm &amp; Pay</h1>
+    </div>
+
+    <div class="checkout-layout">
+      <div class="checkout-card reveal-up">
+        {% if form.non_field_errors %}
+          <div class="field-error" style="margin-bottom: var(--space-md);">{{ form.non_field_errors|join:" " }}</div>
+        {% endif %}
+
+        <form method="post" id="checkout-form">
+          {% csrf_token %}
+          <h3 style="margin-bottom: var(--space-md);">Payment Method</h3>
+          <div class="payment-method-grid">
+            <div class="payment-method-option">
+              <input type="radio" name="method" id="method-card" value="card" checked>
+              <label for="method-card"><i class="fa-solid fa-credit-card"></i> Card</label>
+            </div>
+            <div class="payment-method-option">
+              <input type="radio" name="method" id="method-bank" value="bank_transfer">
+              <label for="method-bank"><i class="fa-solid fa-building-columns"></i> Bank Transfer</label>
+            </div>
+            <div class="payment-method-option">
+              <input type="radio" name="method" id="method-wallet" value="wallet">
+              <label for="method-wallet"><i class="fa-solid fa-wallet"></i> Wallet</label>
+            </div>
+            <div class="payment-method-option">
+              <input type="radio" name="method" id="method-cash" value="cash">
+              <label for="method-cash"><i class="fa-solid fa-money-bill-wave"></i> Pay Later</label>
+            </div>
+          </div>
+
+          <div id="card-fields">
+            <div class="field" style="margin-bottom: var(--space-md);">
+              <label>{{ form.cardholder_name.label }}</label>
+              {{ form.cardholder_name }}
+              {% if form.cardholder_name.errors %}<div class="field-error">{{ form.cardholder_name.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div class="field card-number-field" style="margin-bottom: var(--space-md);">
+              <label>{{ form.card_number.label }}</label>
+              {{ form.card_number }}
+              <i class="fa-regular fa-credit-card" id="card-brand-icon"></i>
+              {% if form.card_number.errors %}<div class="field-error">{{ form.card_number.errors|join:" " }}</div>{% endif %}
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+              <div class="field">
+                <label>{{ form.expiry.label }}</label>
+                {{ form.expiry }}
+                {% if form.expiry.errors %}<div class="field-error">{{ form.expiry.errors|join:" " }}</div>{% endif %}
+              </div>
+              <div class="field">
+                <label>{{ form.cvv.label }}</label>
+                {{ form.cvv }}
+                {% if form.cvv.errors %}<div class="field-error">{{ form.cvv.errors|join:" " }}</div>{% endif %}
+              </div>
+            </div>
+            <p style="font-size: var(--fs-micro); color: var(--color-silver-dim); margin-bottom: var(--space-md);">
+              This is a demonstration project — no real card data is transmitted or stored. Try any 16-digit number; a number ending in 0000 will simulate a declined payment.
+            </p>
+          </div>
+
+          <h3 style="margin: var(--space-lg) 0 var(--space-md);">Billing Address</h3>
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <label>{{ form.billing_address.label }}</label>
+            {{ form.billing_address }}
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+            <div class="field">
+              <label>{{ form.billing_city.label }}</label>
+              {{ form.billing_city }}
+            </div>
+            <div class="field">
+              <label>{{ form.billing_country.label }}</label>
+              {{ form.billing_country }}
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--gold btn--block magnetic" style="margin-top: var(--space-xl);" data-cursor="button">
+            Confirm &amp; Pay — {{ booking.currency }} {{ booking.total|floatformat:0 }}
+          </button>
+        </form>
+      </div>
+
+      <div class="order-summary-card reveal-up">
+        <h3>Order Summary</h3>
+        {% for leg in legs %}
+        <div class="summary-leg">
+          <span>{{ leg.flight.origin.code }} → {{ leg.flight.destination.code }}</span>
+          <span>{{ leg.flight.departure_time|date:"d M, H:i" }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-line"><span>Passengers</span><span>{{ passengers|length }}</span></div>
+        <div class="summary-line"><span>Fares &amp; Seats</span><span>{{ booking.currency }} {{ booking.subtotal|floatformat:0 }}</span></div>
+        <div class="summary-line"><span>Add-ons</span><span>{{ booking.currency }} {{ booking.addons_total|floatformat:0 }}</span></div>
+        <div class="summary-line"><span>Taxes &amp; Fees</span><span>{{ booking.currency }} {{ booking.taxes|floatformat:0 }}</span></div>
+        <div class="summary-total"><span>Total</span><span>{{ booking.currency }} {{ booking.total|floatformat:0 }}</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="payment-processing-overlay" aria-hidden="true">
+  <div class="processing-spinner"></div>
+  <p>Processing your payment&hellip;</p>
+</div>
+{% endblock %}

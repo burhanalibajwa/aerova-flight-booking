@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Account — AEROVA{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200&q=80" alt="Aircraft above clouds">
+    <div class="auth-visual-content reveal-up">
+      <h2 class="font-display">Your journey starts with an account.</h2>
+      <p>Save travelers, track bookings, and check in faster next time.</p>
+    </div>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-form-card reveal-up">
+      <div class="navbar-logo font-display">AEROVA</div>
+      <h1>Create Your Account</h1>
+      <p class="auth-subtitle">It only takes a minute.</p>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="auth-form-row">
+          <div class="field">
+            <label>{{ form.first_name.label }}</label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}<div class="field-error">{{ form.first_name.errors|join:" " }}</div>{% endif %}
+          </div>
+          <div class="field">
+            <label>{{ form.last_name.label }}</label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}<div class="field-error">{{ form.last_name.errors|join:" " }}</div>{% endif %}
+          </div>
+        </div>
+        <div class="field">
+          <label>{{ form.username.label }}</label>
+          {{ form.username }}
+          {% if form.username.errors %}<div class="field-error">{{ form.username.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>{{ form.email.label }}</label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="field-error">{{ form.email.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>Phone (optional)</label>
+          {{ form.phone }}
+        </div>
+        <div class="field">
+          <label>{{ form.password1.label }}</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}<div class="field-error">{{ form.password1.errors|join:" " }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>{{ form.password2.label }}</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}<div class="field-error">{{ form.password2.errors|join:" " }}</div>{% endif %}
+        </div>
+        <button type="submit" class="btn btn--gold btn--block magnetic" data-cursor="button" style="margin-top: var(--space-sm);">Create Account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

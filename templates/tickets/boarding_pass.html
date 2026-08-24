@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Boarding Pass — AEROVA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tickets.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ticket-page">
+  <div class="container">
+    <div class="boarding-pass-card">
+      <div class="boarding-pass-main">
+        <p class="eyebrow">Boarding Pass</p>
+        <h2 style="margin-top: var(--space-sm);">{{ boarding_pass.ticket.passenger.full_name }}</h2>
+        <p style="color: var(--color-silver-dim); font-size: var(--fs-small); margin-top: var(--space-2xs);">
+          {{ boarding_pass.booking_flight.flight.origin.city }} → {{ boarding_pass.booking_flight.flight.destination.city }}
+        </p>
+        <div class="boarding-pass-details">
+          <div><span>Flight</span><strong>{{ boarding_pass.booking_flight.flight.flight_number }}</strong></div>
+          <div><span>Date</span><strong>{{ boarding_pass.booking_flight.flight.departure_time|date:"d M Y" }}</strong></div>
+          <div><span>Boarding</span><strong>{{ boarding_pass.boarding_time|date:"H:i" }}</strong></div>
+          <div><span>Gate</span><strong>{{ boarding_pass.booking_flight.flight.gate|default:"TBA" }}</strong></div>
+          <div><span>Seat</span><strong>{{ boarding_pass.seat.seat_number|default:"—" }}</strong></div>
+          <div><span>Group</span><strong>{{ boarding_pass.boarding_group }}</strong></div>
+        </div>
+      </div>
+      <div class="boarding-pass-stub">
+        <p class="mono" style="color: var(--color-gold); font-size: var(--fs-h3);">{{ boarding_pass.booking_flight.flight.origin.code }}→{{ boarding_pass.booking_flight.flight.destination.code }}</p>
+        <p style="margin-top: var(--space-sm); font-size: var(--fs-small);">Seat {{ boarding_pass.seat.seat_number|default:"—" }}</p>
+        <p style="font-size: var(--fs-small);">Group {{ boarding_pass.boarding_group }}</p>
+        <a href="{% url 'tickets:boarding_pass_download' boarding_pass.id %}" class="btn btn--gold btn--sm" style="margin-top: var(--space-md);" data-cursor="button">Download</a>
+      </div>
+    </div>
+
+    <div class="ticket-actions" style="max-width: 760px; margin-inline: auto;">
+      <button type="button" class="btn btn--outline-dark" data-print><i class="fa-solid fa-print"></i>&nbsp; Print</button>
+      <a href="{% url 'accounts:dashboard' %}" class="btn btn--outline-dark">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

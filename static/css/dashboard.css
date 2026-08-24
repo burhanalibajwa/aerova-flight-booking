@@ -1,0 +1,88 @@
+.dashboard-shell { background: var(--surface-light-alt); min-height: 100vh; padding-top: calc(var(--space-2xl) + 2rem); padding-bottom: var(--space-3xl); }
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.dashboard-welcome span { display: block; color: var(--color-silver-dim); font-size: var(--fs-small); }
+.dashboard-welcome h1 { font-size: var(--fs-h2); }
+
+.notification-bell-wrap { position: relative; }
+#notification-bell {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--color-white); box-shadow: var(--shadow-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  position: relative;
+}
+#notification-bell .badge {
+  position: absolute; top: -2px; right: -2px;
+  background: var(--color-error); color: var(--color-white);
+  font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+#notification-panel {
+  position: absolute; top: calc(100% + 10px); right: 0;
+  width: 320px; background: var(--color-white); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg); padding: var(--space-sm);
+  display: none; max-height: 400px; overflow-y: auto; z-index: 30;
+}
+#notification-panel.is-open { display: block; }
+.notification-item { padding: var(--space-sm); border-radius: var(--radius-sm); }
+.notification-item:hover { background: var(--surface-light-alt); }
+.notification-item h5 { font-size: var(--fs-small); margin-bottom: 2px; }
+.notification-item p { font-size: var(--fs-micro); color: var(--color-silver-dim); }
+
+.dashboard-tabs { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); flex-wrap: wrap; }
+.dashboard-tab {
+  padding: 0.7rem 1.3rem; border-radius: 999px;
+  border: 1px solid rgba(10,22,40,0.14); font-size: var(--fs-small); font-weight: 600;
+}
+.dashboard-tab.is-active { background: var(--color-navy); color: var(--color-white); border-color: var(--color-navy); }
+
+.trip-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-md);
+  transition: box-shadow var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft);
+}
+.trip-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.trip-card .status-badge {
+  display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px;
+  font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.05em;
+  background: rgba(63,174,114,0.14); color: var(--color-success); margin-bottom: var(--space-sm);
+}
+.trip-card .status-badge.is-cancelled { background: rgba(209,85,74,0.12); color: var(--color-error); }
+.trip-card .trip-route { font-family: var(--font-display); font-size: var(--fs-h3); margin-bottom: var(--space-2xs); }
+.trip-card .trip-meta { display: flex; gap: var(--space-md); font-size: var(--fs-small); color: var(--color-silver-dim); flex-wrap: wrap; }
+.trip-card .trip-actions { display: flex; flex-direction: column; gap: var(--space-xs); justify-content: center; }
+
+.empty-state {
+  text-align: center; padding: var(--space-2xl); background: var(--color-white); border-radius: var(--radius-lg);
+  color: var(--color-silver-dim);
+}
+.empty-state i { font-size: 2rem; margin-bottom: var(--space-sm); }
+
+.saved-traveler-card {
+  background: var(--color-white); border-radius: var(--radius-md); padding: var(--space-md);
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-form-card {
+  background: var(--color-white); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-sm);
+  max-width: 640px;
+}
+.settings-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+
+@media (max-width: 800px) {
+  .trip-card { grid-template-columns: 1fr; }
+  .settings-form-grid { grid-template-columns: 1fr; }
+}

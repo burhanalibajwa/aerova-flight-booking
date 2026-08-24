@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Online Check-in — AEROVA{% endblock %}
+{% block body_class %}has-dark-hero{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="lookup-shell">
+  <div class="lookup-card reveal-up">
+    <p class="eyebrow">Online Check-in</p>
+    <h1 class="font-display">Ready to fly?</h1>
+    <p>Check in online from 48 hours up to 1 hour before departure.</p>
+
+    <form method="post" class="form-dark">
+      {% csrf_token %}
+      <div class="field">
+        <label>{{ form.pnr.label }}</label>
+        {{ form.pnr }}
+        {% if form.pnr.errors %}<div class="field-error">{{ form.pnr.errors|join:" " }}</div>{% endif %}
+      </div>
+      <div class="field">
+        <label>{{ form.last_name.label }}</label>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}<div class="field-error">{{ form.last_name.errors|join:" " }}</div>{% endif %}
+      </div>
+      <button type="submit" class="btn btn--gold btn--block magnetic" data-cursor="button">Start Check-in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
